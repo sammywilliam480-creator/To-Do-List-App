@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app-container">
+
+    <section class="hero">
+      <p class="small-title">JavaScript Project</p>
+      <h1>To-Do List App</h1>
+      <p>
+        Organize your daily tasks, mark completed work, and keep track of your progress.
+      </p>
+    </section>
+
+    <section class="todo-card">
+
+      <div class="input-area">
+        <input type="text" id="taskInput" placeholder="Enter a new task..." />
+        <button onclick="addTask()" class="btn">Add Task</button>
+      </div>
+
+      <div class="stats">
+        <div>
+          <h3 id="totalTasks">0</h3>
+          <p>Total Tasks</p>
+        </div>
+
+        <div>
+          <h3 id="completedTasks">0</h3>
+          <p>Completed</p>
+        </div>
+
+        <div>
+          <h3 id="pendingTasks">0</h3>
+          <p>Pending</p>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <button onclick="clearAllTasks()" class="clear-btn">Clear All Tasks</button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Created by Sammy Muasya William</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

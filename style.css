@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark: #120b07;
+  --dark-soft: #1f130c;
+  --card: #2b1a10;
+  --orange: #ff7a1a;
+  --orange-dark: #d35400;
+  --gold: #ffb347;
+  --text: #f9ead7;
+  --muted: #c9a98b;
+  --danger: #ff4d4d;
+  --success: #4cd964;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(rgba(18, 11, 7, 0.92), rgba(18, 11, 7, 0.96)),
+    url("https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app-container {
+  width: 92%;
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 0;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.small-title {
+  color: var(--orange);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.todo-card {
+  background-color: rgba(43, 26, 16, 0.95);
+  border: 1px solid rgba(255, 122, 26, 0.3);
+  box-shadow: 0 20px 55px var(--shadow);
+  border-radius: 25px;
+  padding: 35px;
+}
+
+.input-area {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 15px;
+  border: 1px solid rgba(255, 122, 26, 0.3);
+  background-color: var(--dark-soft);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+.input-area input:focus {
+  border-color: var(--orange);
+}
+
+.input-area input::placeholder {
+  color: #9f8066;
+}
+
+.btn {
+  background-color: var(--orange);
+  color: var(--dark);
+  border: none;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stats div {
+  background-color: var(--dark-soft);
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid rgba(255, 122, 26, 0.2);
+}
+
+.stats h3 {
+  color: var(--orange);
+  font-size: 30px;
+}
+
+.stats p {
+  color: var(--muted);
+}
+
+.task-list {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.task-item {
+  background-color: var(--dark-soft);
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 122, 26, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.task-left input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+}
+
+.task-text {
+  color: var(--text);
+  font-size: 16px;
+  word-break: break-word;
+}
+
+.completed .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.clear-btn {
+  width: 100%;
+  background-color: transparent;
+  color: var(--orange);
+  border: 2px solid var(--orange);
+  padding: 13px;
+  border-radius: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.clear-btn:hover {
+  background-color: var(--orange);
+  color: var(--dark);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+@media screen and (max-width: 700px) {
+  .todo-card {
+    padding: 25px;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+}
